@@ -760,7 +760,7 @@
         <span class="label">Reward</span>
         <div class="chips">${["$5", "$10", "$25"].map((r) => `<button class="chip ${d.reward === r ? "on" : ""}" data-spr="${r}">${r}</button>`).join("")}<button class="chip ${money(d.reward) ? "" : "on"}" data-spr="other">Not money</button></div>
         ${money(d.reward) ? "" : `<div class="field"><label for="sp_o">What they get</label><input id="sp_o" value="${esc(d.reward === "other" ? "" : d.reward)}" placeholder="Later curfew, dinner out, gas money..."></div>`}
-        <div class="field"><label for="sp_s">From</label><input id="sp_s" value="${esc(d.sponsor)}" placeholder="Mom, Dad, Grandma, Uncle Ryan..."></div>
+        <div class="field"><label for="sp_s">From</label><input id="sp_s" value="${esc(d.sponsor)}" placeholder="Mom, Dad, Grandma, a family friend..."></div>
         <button class="btn" data-act="addch">Add this challenge</button></div>
       ${open.length ? `<span class="label">Open challenges</span>${open.map((c) => chRow(c, false)).join("")}` : ""}
       <p class="sub" style="font-size:12px">Use this on your teen's phone for now. Separate parent logins come later.</p>`;

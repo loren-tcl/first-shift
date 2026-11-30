@@ -50,8 +50,8 @@ window.PROS = [
   },
   {
     "id": "ryan",
-    "name": "Uncle Ryan",
-    "relation": "Your uncle",
+    "name": "Ryan Bednar",
+    "relation": "",
     "job": "Engineer",
     "area": "building",
     "fit": [
@@ -93,8 +93,8 @@ window.PROS = [
   },
   {
     "id": "stefan",
-    "name": "Uncle Stefan",
-    "relation": "Your uncle",
+    "name": "Stefan Kutsko",
+    "relation": "",
     "job": "Medical sales",
     "area": "health",
     "fit": [
@@ -136,8 +136,8 @@ window.PROS = [
   },
   {
     "id": "andy",
-    "name": "Uncle Andy",
-    "relation": "Your uncle",
+    "name": "Andy Thoe",
+    "relation": "",
     "job": "Tech sales",
     "area": "tech",
     "fit": [
@@ -265,7 +265,7 @@ window.PROS = [
   },
   {
     "id": "mom",
-    "name": "Mom",
+    "name": "Lauren Marie Kutsko",
     "relation": "",
     "job": "Executive coach",
     "area": "helping",
@@ -308,7 +308,7 @@ window.PROS = [
   },
   {
     "id": "dad",
-    "name": "Dad",
+    "name": "Loren Kutsko",
     "relation": "",
     "job": "Small business owner",
     "area": "business",
@@ -351,8 +351,8 @@ window.PROS = [
   },
   {
     "id": "jeff",
-    "name": "Uncle Jeff",
-    "relation": "Your uncle",
+    "name": "Jeff Wright",
+    "relation": "",
     "job": "Nonprofit fundraising",
     "area": "helping",
     "fit": [
