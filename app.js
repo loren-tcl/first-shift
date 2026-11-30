@@ -151,7 +151,7 @@
     ["newjob", "Try a new job", () => "Try a job you've never done, even for a day"],
     ["duo", "Shadow day for two", (w) => "Shadow day for two with " + (w || "someone") + ": bring a friend"],
     ["friend", "Bring a friend", () => "A friend joins First Shift and earns their first card"],
-    ["scout", "Help the next person", () => "Answer the four questions after your next job"],
+    ["scout", "Help the next person", () => "Answer the quick questions after your next job"],
     ["custom", "Write your own", () => ""]
   ];
   function payCard(pay, title) {
@@ -558,7 +558,7 @@
         ${step(1, "Finds their play style", "A quick quiz about how they like to work, and which jobs tend to fit.")}
         ${step(2, "Hears from adults they know", "Short videos from family and friends about their real jobs, including what it pays.")}
         ${step(3, "Tries real things", "A job, a shadow day, a 15-minute chat. You set up every meeting with an adult.")}
-        ${step(4, "Turns each one into a card", "What they loved, what drained them, what to try next. Their reflections stay private unless they share.")}</div>
+        ${step(4, "Turns each one into a card", "What they loved, what drained them, who they liked working with, what to try next. Their reflections stay private unless they share.")}</div>
       <div class="card"><span class="label">Your part</span>
         <span style="font-size:15px;line-height:1.45"><b>Requests come to you.</b> When your teen asks an adult for a chat or shadow day, the request is a text to your phone. You decide.</span>
         <span style="font-size:15px;line-height:1.45"><b>Sponsor a challenge, if you want.</b> Put $5 or $10 behind something real, like a chat with an uncle about engineering. You approve it when it's done and pay them yourself.</span>
@@ -581,7 +581,7 @@
       ${vid("employers", "The 1-minute version for employers")}
       <div class="card"><span class="label">Why list here</span>
         ${row("Better-fit hires", "Teens see what your job teaches before they apply, so the ones who come want that.")}
-        ${row("A reputation you can earn", "Teens who worked for you answer four quick questions: hiring age, real pay, would they tell a friend, and one tip. You can reply.")}
+        ${row("A reputation you can earn", "Teens who worked for you answer a few quick questions: hiring age, real pay, what the people are like, would they tell a friend, and one tip. You can reply.")}
         ${row("Help a kid find their path", "Your first job taught you something. This is how you pass that on.")}</div>
       <div class="card"><span class="label">Every listing shows</span>
         <div class="chips">${["The youngest age you hire", "Real pay", "What career it teaches", "Who mentors them", "Season or hours"].map((x) => `<span class="chip" style="cursor:default">${x}</span>`).join("")}</div>
@@ -660,13 +660,13 @@
         <span style="font-size:13px">${esc([c.where, c.length].filter(Boolean).join(" · "))}</span></div>
         <span class="tag" style="background:var(--ink);color:var(--lime)">+${c.xp} XP</span></div>
       <div class="jgrid">
-        ${[["Loved", c.loved], ["Drained me", c.drained], ["Learned about me", c.learned], ["Try next", c.next]].filter((x) => x[1]).map(([l, v]) => `<div class="jcell"><span>${l}</span><span>${esc(v)}</span></div>`).join("")}
+        ${[["Loved", c.loved], ["Drained me", c.drained], ["The people", c.people], ["Learned about me", c.learned], ["Try next", c.next]].filter((x) => x[1]).map(([l, v]) => `<div class="jcell"><span>${l}</span><span>${esc(v)}</span></div>`).join("")}
       </div></div>`;
   }
 
   V.newcard = function () {
     tabs("cards");
-    const c = cardDraft || { kind: "Job", title: "", where: "", area: "", length: "", loved: "", drained: "", learned: "", next: "" };
+    const c = cardDraft || { kind: "Job", title: "", where: "", area: "", length: "", loved: "", drained: "", people: "", learned: "", next: "" };
     cardDraft = c;
     const kinds = ["Job", "Shadow day", "Chat", "Something I tried"];
     return `${backBtn("#cards", "Cards")}
@@ -684,6 +684,7 @@
       <div class="card"><span class="label">The reflection</span>
         <div class="field"><label for="c_l">What did you like doing most?</label><textarea id="c_l" data-f="loved">${esc(c.loved)}</textarea></div>
         <div class="field"><label for="c_d">What drained you, even if you were good at it?</label><textarea id="c_d" data-f="drained">${esc(c.drained)}</textarea></div>
+        <div class="field"><label for="c_p">The people: who did you like working with, and who wore you out?</label><textarea id="c_p" data-f="people">${esc(c.people || "")}</textarea></div>
         <div class="field"><label for="c_m">What did you learn about yourself?</label><textarea id="c_m" data-f="learned">${esc(c.learned)}</textarea></div>
         <div class="field"><label for="c_n">What do you want to try next?</label><textarea id="c_n" data-f="next">${esc(c.next)}</textarea></div>
       </div>
@@ -834,14 +835,15 @@
     tabs("cards");
     const c = S.cards.find((x) => String(x.id) === String(id));
     if (!c) return backBtn("#cards") + '<p class="sub">Card not found.</p>';
-    const d = scoutDraft && scoutDraft.id === c.id ? scoutDraft : (scoutDraft = Object.assign({ id: c.id, emp: c.emp || "", age: "", pay: "", rec: "", tip: "" }, c.scout || {}));
+    const d = scoutDraft && scoutDraft.id === c.id ? scoutDraft : (scoutDraft = Object.assign({ id: c.id, emp: c.emp || "", age: "", pay: "", crew: "", rec: "", tip: "" }, c.scout || {}));
     const q = (label, key, opts) => `<span style="font-size:14px;font-weight:600">${label}</span><div class="chips">${opts.map((o) => `<button class="chip ${d[key] === o ? "on" : ""}" data-sc="${key}:${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
     return `<div style="display:flex;flex-direction:column;gap:4px"><span class="label" style="color:var(--lime)">Card saved · ${esc(c.title)}</span><h1 class="h1">Help the next person</h1>
-      <p class="sub">Four quick answers. Your card stays private. Only these go public, mixed with other teens' answers.</p></div>
+      <p class="sub">Five quick answers. Your card stays private. Only these go public, mixed with other teens' answers.</p></div>
       <div class="card">
         <span style="font-size:14px;font-weight:600">Where was it?</span><div class="chips">${window.EMPLOYERS.map((e) => `<button class="chip ${d.emp === e.id ? "on" : ""}" data-sc="emp:${e.id}">${esc(e.name)}</button>`).join("")}<button class="chip ${d.emp === "other" ? "on" : ""}" data-sc="emp:other">Not listed</button></div>
         ${q("How old were you when they hired you?", "age", ["14", "15", "16", "17+"])}
         ${q("What did you really make per hour?", "pay", ["$12", "$13", "$14", "$15", "$16+"])}
+        ${q("What were the people like?", "crew", ["Great", "Mostly good", "Mixed", "Rough"])}
         ${q("Would you tell a friend to work here?", "rec", ["Yes", "Maybe", "No"])}
         <div class="field"><label for="sc_tip">One thing you wish you knew before you started</label><textarea id="sc_tip" placeholder="Apply early, wear old shoes...">${esc(d.tip)}</textarea></div>
         <span style="font-size:11px;color:var(--muted)">No names of coworkers or managers.</span></div>
@@ -948,7 +950,7 @@
     if (ds.move) {
       S.firstMove = ds.move; save(); log("first_move", ds.move);
       if (ds.move === "style") { quiz = { i: 0, most: null, least: null, picks: [], m: 0, mv: [] }; go("#quiz/style"); }
-      else if (ds.move === "reflect") { cardDraft = { kind: "Job", title: "", where: "", area: "", length: "", loved: "", drained: "", learned: "", next: "" }; go("#newcard"); }
+      else if (ds.move === "reflect") { cardDraft = { kind: "Job", title: "", where: "", area: "", length: "", loved: "", drained: "", people: "", learned: "", next: "" }; go("#newcard"); }
       else go(dream() ? "#dream" : "#pros");
       return;
     }
@@ -1011,7 +1013,7 @@
       }
       if (kind === "try") {
         save();
-        cardDraft = { kind: "Something I tried", title: item, where: "", area: dreamAreaId(), length: "", loved: "", drained: "", learned: "", next: "" };
+        cardDraft = { kind: "Something I tried", title: item, where: "", area: dreamAreaId(), length: "", loved: "", drained: "", people: "", learned: "", next: "" };
         toast("Now earn the card"); go("#newcard"); return;
       }
       addXP(10, "Curious"); render(); return;
@@ -1033,7 +1035,7 @@
       const c = S.challenges.find((x) => String(x.id) === ds.chdone); if (!c) return;
       c.status = "claimed"; c.claimed = dstr(); save(); log("challenge_claim", c.kind);
       if (["chat", "shadow", "newjob", "duo"].includes(c.kind)) {
-        cardDraft = { kind: c.kind === "chat" ? "Chat" : c.kind === "newjob" ? "Job" : "Shadow day", title: "", where: c.who || "", area: "", length: "", loved: "", drained: "", learned: "", next: "" };
+        cardDraft = { kind: c.kind === "chat" ? "Chat" : c.kind === "newjob" ? "Job" : "Shadow day", title: "", where: c.who || "", area: "", length: "", loved: "", drained: "", people: "", learned: "", next: "" };
         toast("Now earn the card so your sponsor can OK it"); go("#newcard");
       } else { toast("Sent to your sponsor for an OK"); render(); }
       return;
@@ -1076,10 +1078,10 @@
     if (act === "savescout") {
       const t = $("#sc_tip"); if (t) scoutDraft.tip = t.value.trim();
       const d = scoutDraft;
-      if (!d.emp || !d.age || !d.pay || !d.rec) { toast("Answer the four questions"); return; }
+      if (!d.emp || !d.age || !d.pay || !d.crew || !d.rec) { toast("Answer the questions above"); return; }
       const c = S.cards.find((x) => x.id === d.id);
       const first = !c.scout;
-      c.scout = { emp: d.emp, age: d.age, pay: d.pay, rec: d.rec, tip: d.tip };
+      c.scout = { emp: d.emp, age: d.age, pay: d.pay, crew: d.crew, rec: d.rec, tip: d.tip };
       if (first) { S.xp += 40; const ch = S.challenges.find((x) => x.status === "open" && x.kind === "scout"); if (ch) { ch.status = "claimed"; ch.card = c.id; } }
       save(); log("scout", { emp: d.emp }); scoutDraft = null;
       toast(first ? "+40 XP  You helped the next person" : "Updated");
@@ -1087,7 +1089,7 @@
     }
     if (act === "copyresume") { if (navigator.clipboard) navigator.clipboard.writeText(resumeText()).then(() => toast("Copied")); log("resume_copy"); return; }
     if (act === "shareresume") { log("resume_share"); if (navigator.share) navigator.share({ title: "My résumé", text: resumeText() }).catch(() => {}); else window.location.href = "sms:?&body=" + encodeURIComponent(resumeText()); return; }
-    if (act === "cardfor") { cardDraft = { kind: "Job", title: "", where: (window.EMPLOYERS.find((e) => e.id === ds.emp) || {}).name || "", area: (window.EMPLOYERS.find((e) => e.id === ds.emp) || {}).area || "", length: "", loved: "", drained: "", learned: "", next: "", emp: ds.emp }; return; }
+    if (act === "cardfor") { cardDraft = { kind: "Job", title: "", where: (window.EMPLOYERS.find((e) => e.id === ds.emp) || {}).name || "", area: (window.EMPLOYERS.find((e) => e.id === ds.emp) || {}).area || "", length: "", loved: "", drained: "", people: "", learned: "", next: "", emp: ds.emp }; return; }
     if (act === "sendlisting") {
       syncEmp(); const d = empDraft;
       if (!d.name || !d.role || !d.pay || !d.teaches) { toast("Fill in name, job, pay and what it teaches"); return; }
