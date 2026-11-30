@@ -515,7 +515,7 @@
     size = size || 48;
     if (p.photo) return `<img src="${esc(p.photo)}" alt="" style="width:${size}px;height:${size}px;border-radius:999px;object-fit:cover;flex-shrink:0">`;
     const words = p.name.replace(/^(Uncle|Aunt|Coach|Mr\.|Mrs\.|Ms\.|Dr\.)\s+/i, "").split(/\s+/);
-    const ini = (words[0][0] + (words[1] ? words[1][0] : "")).toUpperCase();
+    const ini = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : "")).toUpperCase();
     const i = window.PROS.indexOf(p);
     return `<div aria-hidden="true" style="width:${size}px;height:${size}px;border-radius:999px;background:${AV_COLORS[(i < 0 ? 0 : i) % AV_COLORS.length]};color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:${Math.round(size * 0.38)}px;flex-shrink:0">${esc(ini)}</div>`;
   }
